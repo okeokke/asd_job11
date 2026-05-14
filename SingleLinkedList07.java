@@ -1,3 +1,5 @@
+import org.w3c.dom.Node;
+
 public class SingleLinkedList07 {
   NodeMahasiswa07 head;
   NodeMahasiswa07 tail;
@@ -75,4 +77,89 @@ public class SingleLinkedList07 {
     }
   }
 
+  public void getData(int index) {
+    NodeMahasiswa07 tmp = head;
+    for (int i = 0; i < index; i++) {
+      tmp = tmp.next;
+    }
+    tmp.data.tampilInformasi();
+  }
+
+  public int indexOf(String key) {
+    NodeMahasiswa07 tmp = head;
+    int index = 0;
+    while (tmp != null && tmp.data.nama.equalsIgnoreCase(key)) {
+      tmp = tmp.next;
+      index++;
+    }
+
+    if (tmp==null) {
+      return -1;
+    } else {
+      return index;
+    }
+ 
+  }
+
+  public void removeFirst() {
+    if (isEmpty()) {
+      System.out.println("Linked list masih kosong, tidak dapat dihapus");
+    } else if (head == tail) {
+      head = tail = null;
+    } else {
+      head = head.next;
+    }
+  }
+
+  public void removeLast() {
+    if (isEmpty()) {
+      System.out.println("Linked list masih kosong, tidak dapat dihapus");
+    } else if (head == tail) {
+      head = tail = null;
+    } else {
+      NodeMahasiswa07 tmp = head;
+      while (tmp.next != tail) {
+        tmp = tmp.next;
+      }
+      tmp.next = null;
+      tail = tmp;
+    }
+  }
+
+  public void remove(String key) {
+    if (isEmpty()) {
+      System.out.println("Linked list masih kosong, tidak dapat dihapus");
+      return;
+    } else {
+      NodeMahasiswa07 tmp = head;
+      while (tmp !=null){
+        if ((tmp.data.nama.equalsIgnoreCase(key)) && (tmp == head)) {
+          this.removeFirst();
+          break;
+        } else if (tmp.data.nama.equalsIgnoreCase(key)) {
+          tmp.next = tmp.next.next;
+          if (tmp.next == null){
+            tail = tmp;
+          }
+          break;
+        }
+        tmp = tmp.next;
+      }
+    }
+  }
+
+  public void removeAt(int index) {
+    if (index==0){
+      removeFirst();
+    } else {
+      NodeMahasiswa07 tmp = head;
+      for (int i = 0; i < index - 1; i++) {
+        tmp = tmp.next;
+      }
+      tmp.next = tmp.next.next;
+      if (tmp.next == null) {
+        tail = tmp;
+      }
+    }
+  }
 }

@@ -18,7 +18,16 @@ public class SLLMain07 {
       sll.addLast(mhs);
     }
     System.out.println();
-    System.out.println("Data Final Mahasiswa:");
+    System.out.println("Data Awal Mahasiswa:");
+    sll.print();
+
+    System.out.println("data index 1:");
+    sll.getData(1);
+
+    sll.removeFirst();
+    sll.removeLast();
+    sll.print();
+    sll.removeAt(0);
     sll.print();
   }
 }

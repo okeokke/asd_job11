@@ -1,19 +1,24 @@
+import java.util.Scanner;
 public class SLLMain07 {
   public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
     SingleLinkedList07 sll = new SingleLinkedList07();
 
-    Mahasiswa07 mhs1 = new Mahasiswa07("11", "Alvaro", "1A", 3.50);
-    Mahasiswa07 mhs2 = new Mahasiswa07("12", "Bimon", "2B", 3.60);
-    Mahasiswa07 mhs3 = new Mahasiswa07("13", "Cintia", "3C", 3.70);
-    Mahasiswa07 mhs4 = new Mahasiswa07("14", "Dirga", "4D", 3.80);
+    System.out.print("Masukkan jumlah data mahasiswa: ");
+    int jumlah = sc.nextInt(); sc.nextLine();
+    
+    for (int i = 0; i < jumlah; i++) {
+      System.out.println("Data Mahasiswa ke-"+(i+1));
+      System.out.print("NIM: "); String nim = sc.nextLine();
+      System.out.print("Nama: "); String nama = sc.nextLine();
+      System.out.print("Kelas: "); String kelas = sc.nextLine();
+      System.out.print("IPK: "); double ipk = sc.nextDouble(); sc.nextLine();
 
-    sll.print();
-    sll.addFirst(mhs4);
-    sll.print();
-    sll.addLast(mhs1);
-    sll.print();
-    sll.insertAfter("Dirga",mhs3);
-    sll.insertAt(2, mhs2);
+      Mahasiswa07 mhs = new Mahasiswa07(nim, nama, kelas, ipk);
+      sll.addLast(mhs);
+    }
+    System.out.println();
+    System.out.println("Data Final Mahasiswa:");
     sll.print();
   }
 }
